@@ -1,0 +1,17 @@
+import type { MetadataRoute } from "next";
+import { SITE_URL } from "@/lib/seo";
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  return [
+    {
+      url: SITE_URL,
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 1,
+      images: [
+        `${SITE_URL}/assets/studies/beauty.jpeg`,
+        `${SITE_URL}/assets/studies/beauty-2.jpeg`,
+      ],
+    },
+  ];
+}

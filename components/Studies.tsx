@@ -7,19 +7,68 @@ import { createPortal } from "react-dom";
 import { ArrowLeft, ArrowRight, Play, X } from "lucide-react";
 
 type StudyItem =
-  { type: "video"; src: string } | { type: "image"; src: string };
+  | { type: "video"; src: string; poster: string; alt: string }
+  | { type: "image"; src: string; alt: string };
 
 const studyItems: StudyItem[] = [
-  { type: "video", src: "/assets/studies/showreel.mp4" },
-  { type: "video", src: "/assets/studies/vid-1.mp4" },
-  { type: "video", src: "/assets/studies/vid-2.mp4" },
-  { type: "video", src: "/assets/studies/vid-3.mp4" },
-  { type: "video", src: "/assets/studies/vid-4.mp4" },
-  { type: "video", src: "/assets/studies/vid-5.mp4" },
-  { type: "video", src: "/assets/studies/vid-6.mp4" },
-  { type: "video", src: "/assets/studies/Yol.mp4" },
-  { type: "image", src: "/assets/studies/beauty.jpeg" },
-  { type: "image", src: "/assets/studies/beauty-2.jpeg" },
+  {
+    type: "video",
+    src: "/assets/studies/showreel.mp4",
+    poster: "/assets/studies/posters/showreel.jpg",
+    alt: "Antalya videographer Oğuzhan Çaldıran showreel",
+  },
+  {
+    type: "video",
+    src: "/assets/studies/vid-1.mp4",
+    poster: "/assets/studies/posters/vid-1.jpg",
+    alt: "Oğuzhan Çaldıran video çekimi ve kurgu çalışması 1",
+  },
+  {
+    type: "video",
+    src: "/assets/studies/vid-2.mp4",
+    poster: "/assets/studies/posters/vid-2.jpg",
+    alt: "Oğuzhan Çaldıran video çekimi ve kurgu çalışması 2",
+  },
+  {
+    type: "video",
+    src: "/assets/studies/vid-3.mp4",
+    poster: "/assets/studies/posters/vid-3.jpg",
+    alt: "Oğuzhan Çaldıran video çekimi ve kurgu çalışması 3",
+  },
+  {
+    type: "video",
+    src: "/assets/studies/vid-4.mp4",
+    poster: "/assets/studies/posters/vid-4.jpg",
+    alt: "Oğuzhan Çaldıran video çekimi ve kurgu çalışması 4",
+  },
+  {
+    type: "video",
+    src: "/assets/studies/vid-5.mp4",
+    poster: "/assets/studies/posters/vid-5.jpg",
+    alt: "Oğuzhan Çaldıran video çekimi ve kurgu çalışması 5",
+  },
+  {
+    type: "video",
+    src: "/assets/studies/vid-6.mp4",
+    poster: "/assets/studies/posters/vid-6.jpg",
+    alt: "Oğuzhan Çaldıran video çekimi ve kurgu çalışması 6",
+  },
+  {
+    type: "video",
+    src: "/assets/studies/Yol.mp4",
+    poster: "/assets/studies/posters/Yol.jpg",
+    alt: "Oğuzhan Çaldıran video çekimi ve kurgu çalışması 7",
+  },
+  {
+    type: "image",
+    src: "/assets/studies/beauty.jpeg",
+    alt: "Güzellik merkezi için hazırlanan görsel çalışma 1",
+  },
+  {
+    type: "image",
+    src: "/assets/studies/beauty-2.jpeg",
+    alt: "Güzellik merkezi için hazırlanan görsel çalışma 2",
+  },
 ];
 
 // TODO: Google Drive klasör linki eklenecek
@@ -107,23 +156,13 @@ export function Studies() {
                   onClick={() => setSelectedMedia(item)}
                   className="group relative flex-none w-72 h-40.5 rounded-xl overflow-hidden bg-[#0d0d1a] border border-white/10 hover:border-indigo-500/60 transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
                 >
-                  {item.type === "video" ? (
-                    <video
-                      src={item.src + "#t=5"}
-                      preload="metadata"
-                      className="absolute inset-0 w-full h-full object-contain"
-                      muted
-                      playsInline
-                    />
-                  ) : (
-                    <Image
-                      src={item.src}
-                      alt=""
-                      fill
-                      className="object-contain"
-                      sizes="288px"
-                    />
-                  )}
+                  <Image
+                    src={item.type === "video" ? item.poster : item.src}
+                    alt={item.alt}
+                    fill
+                    className="object-contain"
+                    sizes="288px"
+                  />
                   {/* Overlay */}
                   <div className="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors duration-300 flex items-center justify-center">
                     {item.type === "video" && (
@@ -194,6 +233,7 @@ export function Studies() {
               {selectedMedia.type === "video" ? (
                 <video
                   src={selectedMedia.src}
+                  poster={selectedMedia.poster}
                   controls
                   autoPlay
                   playsInline
@@ -203,7 +243,7 @@ export function Studies() {
                 <div className="relative w-full rounded-xl overflow-hidden max-h-[80vh] flex items-center justify-center">
                   <Image
                     src={selectedMedia.src}
-                    alt=""
+                    alt={selectedMedia.alt}
                     width={1200}
                     height={900}
                     className="object-contain rounded-xl max-h-[80vh] w-auto h-auto"

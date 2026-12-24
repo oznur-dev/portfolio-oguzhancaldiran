@@ -1,51 +1,51 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { DESCRIPTION, SITE_NAME, SITE_URL, TITLE } from "@/lib/seo";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext"],
 });
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext"],
 });
 
 export const metadata: Metadata = {
-  title: "Oğuzhan Çaldıran - Dijital İçerik & Sosyal Medya Uzmanı",
-  description:
-    "Video prodüksiyon, sosyal medya yönetimi, web tasarım ve performans pazarlama alanlarında uçtan uca hizmet sunarak markaların sürdürülebilir büyümesine katkı sağlar.",
-  keywords:
-    "video prodüksiyon, video kurgu, sosyal medya yönetimi, içerik stratejisi, web tasarım, performans pazarlama, dijital içerik, marka büyümesi",
-  authors: [{ name: "Oğuzhan Çaldıran" }],
-  creator: "Oğuzhan Çaldıran",
-  metadataBase: new URL("https://oguzhancaldiran.com"),
+  metadataBase: new URL(SITE_URL),
+  title: TITLE,
+  description: DESCRIPTION,
+  keywords: [
+    "antalya fotoğrafçı",
+    "antalya videocu",
+    "antalya videographer",
+    "antalya video çekimi",
+    "antalya drone çekimi",
+    "antalya düğün videografı",
+    "antalya tanıtım filmi",
+    "antalya sosyal medya uzmanı",
+    "antalya dijital pazarlama",
+    "antalya web tasarım",
+  ],
+  authors: [{ name: SITE_NAME }],
+  creator: SITE_NAME,
+  alternates: { canonical: "/" },
   openGraph: {
-    title: "Oğuzhan Çaldıran - Dijital İçerik & Sosyal Medya Uzmanı",
-    description:
-      "Video prodüksiyon, sosyal medya yönetimi, web tasarım ve performans pazarlama alanlarında uçtan uca hizmet sunarak markaların sürdürülebilir büyümesine katkı sağlar.",
-    url: "https://oguzhancaldiran.com",
-    siteName: "Oğuzhan Çaldıran",
-    images: [
-      {
-        url: "/favicon.png",
-        width: 512,
-        height: 512,
-        alt: "Oğuzhan Çaldıran - Dijital İçerik & Sosyal Medya Uzmanı",
-      },
-    ],
+    title: TITLE,
+    description: DESCRIPTION,
+    url: "/",
+    siteName: SITE_NAME,
     locale: "tr_TR",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Oğuzhan Çaldıran - Dijital İçerik & Sosyal Medya Uzmanı",
-    description:
-      "Video prodüksiyon, sosyal medya yönetimi, web tasarım ve performans pazarlama alanlarında uçtan uca hizmet sunarak markaların sürdürülebilir büyümesine katkı sağlar.",
-    images: ["/favicon.png"],
-    creator: "@oguzhancaldiran",
+    title: TITLE,
+    description: DESCRIPTION,
   },
+  other: { "geo.region": "TR-07", "geo.placename": "Antalya" },
   robots: {
     index: true,
     follow: true,

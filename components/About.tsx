@@ -102,12 +102,12 @@ export function About() {
         >
           {/* Left Column - About Content */}
           <div className="lg:col-span-5 space-y-8">
-            <motion.h1
+            <motion.h2
               variants={itemVariants}
               className="text-4xl md:text-5xl font-bold mb-6"
             >
               Oğuzhan Çaldıran
-            </motion.h1>
+            </motion.h2>
             <motion.h3
               variants={itemVariants}
               className="text-2xl md:text-3xl lg:text-4xl font-bold mb-6"
