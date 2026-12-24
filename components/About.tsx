@@ -155,20 +155,20 @@ export function About() {
               className="text-lg text-gray-300 max-w-4xl mx-auto leading-relaxed space-y-4"
             >
               <p>
-                Radyo ve Televizyon Programcılığı mezunuyum ve 11 yıllık
-                profesyonel deneyimimle dijital içerik üretimi ve sosyal medya
-                yönetimi alanlarında aktif olarak çalışıyorum.
+                Radyo ve Televizyon Programcılığı mezunu. 11 yıllık
+                profesyonel deneyimiyle dijital içerik üretimi ve sosyal medya
+                yönetimi alanlarında aktif olarak çalışmaktadır.
               </p>
               <p>
-                Video prodüksiyon altyapım sayesinde içerik üretim sürecini
+                Video prodüksiyon altyapısı sayesinde içerik üretim sürecini
                 uçtan uca yönetirken, dijital pazarlama, SEO ve marka yönetimi
-                konularındaki bilgi ve sertifikalarım ile markaların dijitalde
-                sürdürülebilir büyüme sağlamasına katkıda bulunuyorum.
+                konularındaki bilgi ve sertifikaları ile markaların dijitalde
+                sürdürülebilir büyüme sağlamasına katkıda bulunmaktadır.
               </p>
               <p>
                 Sosyal medya reklam yönetimi, içerik stratejisi, marka kimliği
                 oluşturma ve web tasarım süreçlerinde; yeni başlayan veya
-                büyümek isteyen markalara sonuç odaklı çözümler sunuyorum.
+                büyümek isteyen markalara sonuç odaklı çözümler sunmaktadır.
               </p>
             </motion.div>
 
@@ -183,7 +183,7 @@ export function About() {
                   ?.scrollIntoView({ behavior: "smooth" })
               }
             >
-              Çalışmalarımı Gör
+              Çalışmaları Gör
             </motion.button>
           </div>
 
@@ -191,10 +191,10 @@ export function About() {
           <div className="lg:col-span-7">
             <motion.div variants={itemVariants} className="mb-8">
               <h3 className="text-2xl md:text-3xl font-bold text-white mb-4">
-                Temel Uzmanlık Alanlarım
+                Temel Uzmanlık Alanları
               </h3>
               <p className="text-gray-300">
-                Yüzlerce markaya olağanüstü sonuçlar sağladığım temel beceriler:
+                Yüzlerce markaya olağanüstü sonuçlar sağlayan temel beceriler:
               </p>
             </motion.div>
 

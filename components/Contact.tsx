@@ -186,7 +186,7 @@ export function Contact() {
             className="text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed"
           >
             Dijital dünyadaki varlığınızı güçlendirmeye hazır mısınız?
-            Hedefleriniz, zorluklariniz ve markanızın nasıl gerçek büyüme
+            Hedefleriniz, zorluklarınız ve markanızın nasıl gerçek büyüme
             sağlayabileceği hakkında konuşalım.
           </motion.p>
         </motion.div>
@@ -301,7 +301,7 @@ export function Contact() {
                       required
                       rows={6}
                       className="w-full px-4 py-3 bg-white/5 border border-white/20 rounded-xl text-white placeholder-gray-400 focus:outline-none focus:border-indigo-500 transition-all duration-300 resize-none"
-                      placeholder="Hedeflerinizi, zorluklarinizi ve dijital dünyada nasıl başarı elde etmek istediğinizi açıklayın..."
+                      placeholder="Hedeflerinizi, zorluklarınızı ve dijital dünyada nasıl başarı elde etmek istediğinizi açıklayın..."
                     />
                   </motion.div>
 
@@ -340,7 +340,7 @@ export function Contact() {
                   </h3>
                   <p className="text-gray-300 mb-4">
                     Mesajınız için teşekkürler! Size 24 saat içinde geri
-                    döneçeğim.
+                    dönülecektir.
                   </p>
                   <p className="text-sm text-gray-400">
                     Forma yönlendiriliyor...
@@ -398,9 +398,9 @@ export function Contact() {
                 <MapPin className="text-indigo-400" size={24} />
                 <h4 className="text-lg font-semibold text-white">Lokasyon</h4>
               </div>
-              <p className="text-gray-300 mb-2">İstanbul, Türkiye</p>
+              <p className="text-gray-300 mb-2">Antalya, Türkiye</p>
               <p className="text-sm text-gray-400">
-                Dünya genelinde tüm zaman dilimlerinde müşterilerle çalışıyorum
+                Dünya genelinde tüm zaman dilimlerinde müşterilerle çalışılmaktadır
               </p>
             </motion.div>
 

@@ -26,7 +26,7 @@ export function Footer() {
 
   const footerLinks = {
     navigation: [
-      { label: "Hakkımda", href: "#about" },
+      { label: "Hakkında", href: "#about" },
       { label: "Hizmetler", href: "#services" },
       { label: "Portfolio", href: "#portfolio" },
       { label: "İletişim", href: "#contact" },
@@ -100,7 +100,7 @@ export function Footer() {
               <p className="text-gray-300 leading-relaxed mb-6">
                 Dijital İçerik & Sosyal Medya Uzmanı olarak markalara otantik
                 bağlantılar kurma ve veri odaklı içerik stratejileriyle üssel
-                büyüme sağlama konusunda yardımcı oluyorum.
+                büyüme sağlama konusunda yardımcı olmaktadır.
               </p>
             </motion.div>
 

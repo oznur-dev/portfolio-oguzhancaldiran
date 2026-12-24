@@ -152,7 +152,7 @@ export function Hero() {
         >
           Video prodüksiyon, sosyal medya yönetimi, web tasarım ve performans
           pazarlama alanlarında uçtan uca hizmet sunarak markaların
-          sürdürülebilir büyümesine katkı sağlıyorum.
+          sürdürülebilir büyümesine katkı sağlar.
           {/* Hırslı markalara otantik bağlantılar kurma ve takipçileri sadık
           müşterilere dönüştüren veri odaklı içerik stratejileriyle üssel büyüme
           sağlama konusunda yardımcı oluyorum. */}
@@ -210,7 +210,7 @@ export function Hero() {
             whileTap={{ scale: 0.95 }}
           >
             <Play size={20} />
-            Deneyimlerimi Gör
+            Deneyimleri Gör
           </motion.button>
         </motion.div>
 

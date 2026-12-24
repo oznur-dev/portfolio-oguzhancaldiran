@@ -166,7 +166,7 @@ export function Services() {
           >
             Strateji geliştirmeden uygulama ve optimizasyona kadar, markanızın
             benzersiz ihtiyaçlarına uygun kapsamlı dijital pazarlama hizmetleri
-            sunuyorum.
+            sunulmaktadır.
           </motion.p>
         </motion.div>
 
@@ -270,7 +270,7 @@ export function Services() {
             Özel Bir Çözüme İhtiyacınız Var mı?
           </h3>
           <p className="text-gray-300 mb-8 max-w-2xl mx-auto">
-            Her markanın benzersiz olduğuna inanıyorum. Hedefleriniz, bütçeniz
+            Her marka benzersizdir. Hedefleriniz, bütçeniz
             ve zaman çizelgenize mükemmel şekilde uyacak özel bir strateji nasıl
             oluşturabileceğimizi konuşalım.
           </p>

@@ -44,7 +44,7 @@ export function Navigation() {
 
   const navItems = [
     { id: "hero", label: "Ana Sayfa" },
-    { id: "about", label: "Hakkımda" },
+    { id: "about", label: "Hakkında" },
     { id: "services", label: "Hizmetler" },
     { id: "portfolio", label: "Portfolio" },
     { id: "contact", label: "İletişim" },

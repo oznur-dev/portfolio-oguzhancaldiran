@@ -208,7 +208,7 @@ export function Portfolio() {
             className="text-3xl md:text-4xl font-bold text-center mb-12"
           >
             <span className="gradient-text">
-              Referans Projeler ve Katkılarım
+              Referans Projeler ve Katkılar
             </span>
           </motion.h3>
 
