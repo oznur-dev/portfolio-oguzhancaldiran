@@ -21,6 +21,9 @@ const studyItems: StudyItem[] = [
   { type: "image", src: "/assets/studies/beauty-2.jpeg" },
 ];
 
+// TODO: Google Drive klasör linki eklenecek
+const ALL_PROJECTS_URL = "https://drive.google.com/drive/folders/1iiDJ0CUpYKxfnmLiMxtESFr2GbJE31rn?usp=sharing";
+
 export function Portfolio() {
   const ref = useRef(null);
   const carouselRef = useRef<HTMLDivElement>(null);
@@ -346,14 +349,15 @@ export function Portfolio() {
                   <button
                     key={item.src}
                     onClick={() => setSelectedMedia(item)}
-                    className="group relative flex-none w-72 aspect-video rounded-xl overflow-hidden bg-[#0d0d1a] border border-white/10 hover:border-indigo-500/60 transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                    className="group relative flex-none w-72 h-40.5 rounded-xl overflow-hidden bg-[#0d0d1a] border border-white/10 hover:border-indigo-500/60 transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
                   >
                     {item.type === "video" ? (
                       <video
                         src={item.src + "#t=5"}
                         preload="metadata"
-                        className="w-full h-full object-contain"
+                        className="absolute inset-0 w-full h-full object-contain"
                         muted
+                        playsInline
                       />
                     ) : (
                       <Image
@@ -385,6 +389,24 @@ export function Portfolio() {
                 <ArrowRight size={20} />
               </button>
             </div>
+          </motion.div>
+
+          {/* All Projects CTA */}
+          <motion.div variants={itemVariants} className="mt-12 text-center">
+            <motion.a
+              href={ALL_PROJECTS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex items-center justify-center gap-2 bg-linear-to-r from-indigo-500 to-purple-600 text-white px-8 py-3 rounded-xl font-semibold text-base shadow-lg shadow-indigo-500/30 hover:shadow-purple-500/60 transition-shadow duration-300"
+              whileHover={{ scale: 1.05, y: -3 }}
+              whileTap={{ scale: 0.97 }}
+            >
+              Tüm Projeleri Gör
+              <ArrowRight
+                size={18}
+                className="transition-transform group-hover:translate-x-1"
+              />
+            </motion.a>
           </motion.div>
         </motion.div>
       </div>
@@ -418,6 +440,7 @@ export function Portfolio() {
                 src={selectedMedia.src}
                 controls
                 autoPlay
+                playsInline
                 className="w-full rounded-xl max-h-[80vh]"
               />
             ) : (
