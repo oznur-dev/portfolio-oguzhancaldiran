@@ -2,7 +2,9 @@
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { Menu, Phone, X } from "lucide-react";
+import { FaWhatsapp } from "react-icons/fa";
+import { phone } from "../lib/phone";
 
 export function Navigation() {
   const [isOpen, setIsOpen] = useState(false);
@@ -107,17 +109,39 @@ export function Navigation() {
           </motion.div>
 
           {/* CTA Button */}
-          <motion.button
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.3 }}
-            onClick={() => scrollToSection("contact")}
-            className="hidden md:block bg-linear-to-r from-indigo-500 to-purple-600 text-white px-6 py-3 rounded-lg font-medium hover:shadow-lg hover:shadow-indigo-500/25 transition-all duration-300"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-          >
-            İletişime Geç
-          </motion.button>
+          <div className="hidden md:flex items-center gap-3">
+            {phone && (
+              <a
+                href={phone.telUrl}
+                aria-label="Telefonla arayın"
+                className="shrink-0 text-indigo-400 hover:text-indigo-300 hover:scale-110 transition-all duration-300"
+              >
+                <Phone size={26} aria-hidden="true" />
+              </a>
+            )}
+            {phone && (
+              <a
+                href={phone.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="WhatsApp'tan yazın"
+                className="shrink-0 text-green-400 hover:text-green-300 hover:scale-110 transition-all duration-300"
+              >
+                <FaWhatsapp size={28} aria-hidden="true" />
+              </a>
+            )}
+            <motion.button
+              initial={{ opacity: 0, x: 20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: 0.3 }}
+              onClick={() => scrollToSection("contact")}
+              className="bg-linear-to-r from-indigo-500 to-purple-600 text-white px-6 py-3 rounded-lg font-medium hover:shadow-lg hover:shadow-indigo-500/25 transition-all duration-300"
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+            >
+              İletişime Geç
+            </motion.button>
+          </div>
 
           {/* Mobile Menu Button */}
           <motion.button
@@ -157,13 +181,33 @@ export function Navigation() {
                     {item.label}
                   </motion.button>
                 ))}
-                <div className="px-4 mt-4">
+                <div className="px-4 mt-4 flex items-center gap-3">
+                  {phone && (
+                    <a
+                      href={phone.telUrl}
+                      aria-label="Telefonla arayın"
+                      className="shrink-0 text-indigo-400 hover:text-indigo-300 hover:scale-110 transition-all duration-300"
+                    >
+                      <Phone size={26} aria-hidden="true" />
+                    </a>
+                  )}
+                  {phone && (
+                    <a
+                      href={phone.whatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="WhatsApp'tan yazın"
+                      className="shrink-0 text-green-400 hover:text-green-300 hover:scale-110 transition-all duration-300"
+                    >
+                      <FaWhatsapp size={28} aria-hidden="true" />
+                    </a>
+                  )}
                   <motion.button
                     initial={{ opacity: 0, x: -20 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: navItems.length * 0.1 }}
                     onClick={() => scrollToSection("contact")}
-                    className="block w-full bg-linear-to-r from-indigo-500 to-purple-600 text-white py-3 px-4 rounded-lg font-medium text-center"
+                    className="flex-1 bg-linear-to-r from-indigo-500 to-purple-600 text-white py-3 px-4 rounded-lg font-medium text-center"
                   >
                     İletişime Geç
                   </motion.button>

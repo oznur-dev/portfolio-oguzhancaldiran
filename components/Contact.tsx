@@ -14,7 +14,9 @@ import {
   CheckCircle,
   Clock,
   Zap,
+  MessageCircle,
 } from "lucide-react";
+import { phone } from "../lib/phone";
 
 export function Contact() {
   const ref = useRef(null);
@@ -89,7 +91,7 @@ export function Contact() {
     {
       icon: <Mail size={24} />,
       title: "E-posta Gönder",
-      description: "Her zaman mesaj atabilirsiniz",
+      description: "Mail gönderin",
       value: "oguzhancaldirann@gmail.com",
       action: "mailto:oguzhancaldirann@gmail.com",
       color: "from-blue-500 to-cyan-500",
@@ -102,14 +104,26 @@ export function Contact() {
     //   action: "#",
     //   color: "from-green-500 to-teal-500",
     // },
-    // {
-    //   icon: <Phone size={24} />,
-    //   title: "Call/WhatsApp",
-    //   description: "Quick questions welcome",
-    //   value: "+1 (555) 123-4567",
-    //   action: "tel:+15551234567",
-    //   color: "from-purple-500 to-pink-500",
-    // },
+    ...(phone
+      ? [
+          {
+            icon: <Phone size={24} />,
+            title: "Telefonla Ara",
+            description: "Doğrudan arayın",
+            value: phone.display,
+            action: phone.telUrl,
+            color: "from-purple-500 to-pink-500",
+          },
+          {
+            icon: <MessageCircle size={24} />,
+            title: "WhatsApp",
+            description: "Hemen yazın",
+            value: "Mesaj gönder",
+            action: phone.whatsappUrl,
+            color: "from-green-500 to-teal-500",
+          },
+        ]
+      : []),
   ];
 
   const socialLinks = [
@@ -363,6 +377,10 @@ export function Contact() {
                 <motion.a
                   key={index}
                   href={method.action}
+                  target={
+                    method.action.startsWith("https") ? "_blank" : undefined
+                  }
+                  rel="noopener noreferrer"
                   variants={itemVariants}
                   className="block glass border border-white/10 rounded-xl p-6 hover:border-white/20 transition-all duration-300 group"
                   whileHover={{ y: -5 }}
@@ -400,7 +418,7 @@ export function Contact() {
               </div>
               <p className="text-gray-300 mb-2">Antalya, Türkiye</p>
               <p className="text-sm text-gray-400">
-                Dünya genelinde tüm zaman dilimlerinde müşterilerle çalışılmaktadır
+                Dünya genelinde tüm zaman dilimlerinde çalışılmaktadır.
               </p>
             </motion.div>
 

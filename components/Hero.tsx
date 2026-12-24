@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowDown, Play, Sparkles } from "lucide-react";
+import { ArrowDown, MapPin, Play, Sparkles } from "lucide-react";
 
 export function Hero() {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
@@ -158,6 +158,17 @@ export function Hero() {
           sağlama konusunda yardımcı oluyorum. */}
         </motion.p>
 
+        {/* Location */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.8 }}
+          className="mt-6 flex items-center justify-center gap-2 text-lg text-gray-400"
+        >
+          <MapPin size={20} className="text-indigo-400" />
+          <span>Antalya, Türkiye</span>
+        </motion.div>
+
         {/* Metrics
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -192,7 +203,7 @@ export function Hero() {
                 .getElementById("contact")
                 ?.scrollIntoView({ behavior: "smooth" })
             }
-            className="bg-linear-to-r from-indigo-500 to-purple-600 text-white px-8 py-4 rounded-xl font-semibold text-lg shadow-2xl hover:shadow-indigo-500/25 transition-all duration-300"
+            className="w-full max-w-64 sm:w-auto border border-transparent bg-linear-to-r from-indigo-500 to-purple-600 text-white px-8 py-4 rounded-xl font-semibold text-lg shadow-2xl hover:shadow-indigo-500/25 transition-all duration-300"
             whileHover={{ scale: 1.05, y: -2 }}
             whileTap={{ scale: 0.95 }}
           >
@@ -205,7 +216,7 @@ export function Hero() {
                 .getElementById("portfolio")
                 ?.scrollIntoView({ behavior: "smooth" })
             }
-            className="flex items-center gap-2 glass border border-white/20 text-white px-8 py-4 rounded-xl font-semibold text-lg hover:bg-white/10 transition-all duration-300"
+            className="w-full max-w-64 sm:w-auto flex items-center justify-center gap-2 glass border border-white/20 text-white px-8 py-4 rounded-xl font-semibold text-lg hover:bg-white/10 transition-all duration-300"
             whileHover={{ scale: 1.05, y: -2 }}
             whileTap={{ scale: 0.95 }}
           >
@@ -227,7 +238,7 @@ export function Hero() {
             animate={{ y: [0, 10, 0] }}
             transition={{ duration: 2, repeat: Infinity }}
           >
-            <span className="text-sm">Discover More</span>
+            <span className="text-sm">Daha Fazlasını Keşfet</span>
             <ArrowDown size={20} />
           </motion.button>
         </motion.div>

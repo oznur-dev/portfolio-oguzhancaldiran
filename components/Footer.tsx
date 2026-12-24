@@ -10,7 +10,9 @@ import {
   Heart,
   ArrowUp,
   Calendar,
+  MessageCircle,
 } from "lucide-react";
+import { phone } from "../lib/phone";
 
 export function Footer() {
   const scrollToTop = () => {
@@ -40,7 +42,7 @@ export function Footer() {
       { label: "Danışmanlık", href: "#services" },
     ],
     resources: [
-      { label: "Çalışmalar", href: "#portfolio" },
+      { label: "Çalışmalar", href: "#studies" },
       { label: "LinkedIn İpuçları", href: "#" },
       { label: "Büyüme Kaynakları", href: "#" },
     ],
@@ -121,15 +123,30 @@ export function Footer() {
                   oguzhancaldirann@gmail.com
                 </a>
               </div>
-              {/* <div className="flex items-center gap-3 text-gray-400">
-                <Phone size={18} />
-                <a
-                  href="tel:+15551234567"
-                  className="hover:text-white transition-colors"
-                >
-                  +1 (555) 123-4567
-                </a>
-              </div> */}
+              {phone && (
+                <>
+                  <div className="flex items-center gap-3 text-gray-400">
+                    <Phone size={18} />
+                    <a
+                      href={phone.telUrl}
+                      className="hover:text-white transition-colors"
+                    >
+                      {phone.display}
+                    </a>
+                  </div>
+                  <div className="flex items-center gap-3 text-gray-400">
+                    <MessageCircle size={18} />
+                    <a
+                      href={phone.whatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="hover:text-white transition-colors"
+                    >
+                      WhatsApp&apos;tan yazın
+                    </a>
+                  </div>
+                </>
+              )}
               <div className="flex items-center gap-3 text-gray-400">
                 <MapPin size={18} />
                 <span>Türkiye</span>
@@ -238,39 +255,6 @@ export function Footer() {
           </motion.div>
         </div>
 
-        {/* Newsletter Section */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="py-12 border-t border-white/10"
-        >
-          <div className="text-center max-w-2xl mx-auto">
-            <h4 className="text-2xl font-bold text-white mb-4">
-              Sosyal Medya Trendlerinden Haberdar Olun
-            </h4>
-            <p className="text-gray-400 mb-6">
-              Haftalık içgörüler, strateji ipuçları ve platform güncellemelerini
-              e-posta adresinize alın.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
-              <input
-                type="email"
-                placeholder="E-posta adresinizi girin"
-                className="flex-1 px-4 py-3 bg-white/5 border border-white/20 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-indigo-500 transition-all duration-300"
-              />
-              <motion.button
-                className="bg-linear-to-r from-indigo-500 to-purple-600 text-white px-6 py-3 rounded-lg font-medium hover:shadow-lg hover:shadow-indigo-500/25 transition-all duration-300"
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-              >
-                Abone Ol
-              </motion.button>
-            </div>
-          </div>
-        </motion.div>
-
         {/* Bottom Footer */}
         <div className="py-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4">
           <motion.div
@@ -290,18 +274,6 @@ export function Footer() {
             transition={{ duration: 0.6 }}
             className="flex items-center gap-6"
           >
-            <a
-              href="#"
-              className="text-gray-400 hover:text-white transition-colors text-sm"
-            >
-              Gizlilik Politikası
-            </a>
-            <a
-              href="#"
-              className="text-gray-400 hover:text-white transition-colors text-sm"
-            >
-              Hizmet Koşulları
-            </a>
             <motion.button
               onClick={scrollToTop}
               className="p-2 bg-white/5 border border-white/20 rounded-lg text-gray-400 hover:text-white hover:border-white/40 transition-all duration-300"
